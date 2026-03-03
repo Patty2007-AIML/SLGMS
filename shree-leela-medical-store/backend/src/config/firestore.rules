@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Admins: full access
+    match /{document=**} {
+      allow read, write: if request.auth.token.role == 'admin';
+    }
+
+    // Customers: can only read/write their own data
+    match /customers/{customerId} {
+      allow read, write: if request.auth != null && request.auth.uid == customerId;
+    }
+    match /orders/{orderId} {
+      allow read, write: if request.auth != null && resource.data.customerId == request.auth.uid;
+    }
+    match /bills/{billId} {
+      allow read, write: if request.auth != null && resource.data.customerId == request.auth.uid;
+    }
+    match /customer_requests/{requestId} {
+      allow read, write: if request.auth != null && resource.data.customerId == request.auth.uid;
+    }
+    // Employees: can only read/write their own data
+    match /employees/{employeeId} {
+      allow read, write: if request.auth != null && request.auth.uid == employeeId;
+    }
+  }
+}

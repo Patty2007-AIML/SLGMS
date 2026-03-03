@@ -1,0 +1,54 @@
+mutation CreateCustomer($name: String!, $email: String!, $phoneNumber: String, $address: String) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  customer_insert(data: {
+    name: $name,
+    email: $email,
+    phoneNumber: $phoneNumber,
+    address: $address,
+    createdAt_expr: "request.time"
+  }) {
+    id
+  }
+}
+
+query GetCustomerDetails($id: UUID!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  customer(id: $id) {
+    id
+    name
+    email
+    phoneNumber
+    address
+    createdAt
+    sales_on_customer {
+      id
+      saleDate
+      totalAmount
+    }
+  }
+}
+
+mutation RecordSale($customerId: UUID!, $totalAmount: Float!, $items: [SaleItem_Data!]!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  sale_insert(data: {
+    customerId: $customerId,
+    totalAmount: $totalAmount,
+    saleDate_expr: "request.time",
+    createdAt_expr: "request.time"
+  }) {
+    id
+  }
+  saleItem_insertMany(data: $items) {
+    id
+  }
+}
+
+query ListProductsByCategory($category: String!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  products(where: {category: {eq: $category}}) {
+    id
+    name
+    price
+    description
+    stockQuantity
+    supplier {
+      name
+    }
+  }
+}

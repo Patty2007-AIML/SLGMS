@@ -1,0 +1,51 @@
+type User @table {
+  displayName: String!
+  email: String!
+  role: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+}
+
+type Supplier @table {
+  name: String!
+  contactPerson: String!
+  phoneNumber: String!
+  createdAt: Timestamp!
+  email: String
+  address: String
+}
+
+type Product @table {
+  name: String!
+  price: Float!
+  stockQuantity: Int!
+  createdAt: Timestamp!
+  description: String
+  sku: String
+  category: String
+  unitOfMeasure: String
+  supplier: Supplier
+}
+
+type Customer @table {
+  name: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  email: String
+  address: String
+}
+
+type Sale @table {
+  saleDate: Timestamp!
+  totalAmount: Float!
+  createdAt: Timestamp!
+  processedBy: User
+  customer: Customer
+}
+
+type SaleItem @table {
+  quantity: Int!
+  unitPrice: Float!
+  sale: Sale
+  product: Product
+}

@@ -1,0 +1,74 @@
+mutation SeedData @transaction @auth(level: USER, insecureReason: "Seed data is for development purposes only and should not be exposed to all logged-in users in a production environment.") {
+  supplier1: supplier_insert(data: {
+    id: "a1a1a1a1-a1a1-a1a1-a1a1-a1a1a1a1a1a1",
+    name: "Medical Supplies Inc.",
+    contactPerson: "Dr. Smith",
+    phoneNumber: "555-1234",
+    createdAt: "2023-01-01T10:00:00Z",
+    email: "dr.smith@medicalsupplies.com",
+    address: "123 Health Rd, Medicville"
+  })
+  supplier2: supplier_insert(data: {
+    id: "b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2",
+    name: "Pharma Co.",
+    contactPerson: "Ms. Jones",
+    phoneNumber: "555-5678",
+    createdAt: "2023-02-01T11:00:00Z",
+    email: "ms.jones@pharmaco.com",
+    address: "456 Pill Ln, Pharma City"
+  })
+  product1: product_insert(data: {
+    id: "c3c3c3c3-c3c3-c3c3-c3c3-c3c3c3c3c3c3",
+    name: "Bandages (Sterile)",
+    price: 15.99,
+    stockQuantity: 100,
+    createdAt: "2023-01-05T10:30:00Z",
+    description: "Sterile bandages for wound care.",
+    sku: "BNDG-STRL-001",
+    category: "Medical Consumables",
+    unitOfMeasure: "Box",
+    supplierId: "a1a1a1a1-a1a1-a1a1-a1a1-a1a1a1a1a1a1"
+  })
+  product2: product_insert(data: {
+    id: "d4d4d4d4-d4d4-d4d4-d4d4-d4d4d4d4d4d4",
+    name: "Pain Reliever Tablets",
+    price: 9.50,
+    stockQuantity: 250,
+    createdAt: "2023-02-10T09:00:00Z",
+    description: "Over-the-counter pain reliever.",
+    sku: "PNR-TBL-002",
+    category: "Pharmaceuticals",
+    unitOfMeasure: "Bottle",
+    supplierId: "b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2"
+  })
+  customer1: customer_insert(data: {
+    id: "e5e5e5e5-e5e5-e5e5-e5e5-e5e5e5e5e5e5",
+    name: "Shree Leela Hospital",
+    createdAt: "2023-01-15T14:00:00Z",
+    phoneNumber: "555-9876",
+    email: "contact@shreeleela.com",
+    address: "789 Care St, Healthtown"
+  })
+  user1: user_insert(data: {
+    id: "f6f6f6f6-f6f6-f6f6-f6f6-f6f6f6f6f6f6",
+    displayName: "Admin User",
+    email: "admin@shreeleela.com",
+    role: "Admin",
+    createdAt: "2023-01-01T08:00:00Z",
+    phoneNumber: "555-0000"
+  })
+  sale1: sale_insert(data: {
+    id: "g7g7g7g7-g7g7-g7g7-g7g7-g7g7g7g7g7g7",
+    saleDate: "2023-03-01T10:00:00Z",
+    totalAmount: 159.90,
+    createdAt: "2023-03-01T10:00:00Z",
+    customerId: "e5e5e5e5-e5e5-e5e5-e5e5-e5e5e5e5e5e5",
+    processedById: "f6f6f6f6-f6f6-f6f6-f6f6-f6f6f6f6f6f6"
+  })
+  saleItem1: saleItem_insert(data: {
+    quantity: 10,
+    unitPrice: 15.99,
+    saleId: "g7g7g7g7-g7g7-g7g7-g7g7-g7g7g7g7g7g7",
+    productId: "c3c3c3c3-c3c3-c3c3-c3c3-c3c3c3c3c3c3"
+  })
+}
